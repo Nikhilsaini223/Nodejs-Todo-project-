@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task listing</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include('navbar') %>
+    <h1>Task Listing Page</h1>
+
+    <div class="todo-container">
+        <a href="/add" class="add-btn">+ Add New Task</a>
+
+        <% if (tasks.length === 0) { %>
+            <p class="empty-message">No tasks yet. Add your first task!</p>
+        <% } else { %>
+            <ul class="task-list">
+                <% tasks.forEach(task => { %>
+                    <li class="task-item">
+                        <div class="task-content">
+                            <h3><%= task.title %></h3>
+                            <p><%= task.description %></p>
+                        </div>
+                        <div class="task-actions">
+                            <a href="/update/<%= task._id %>" class="edit-btn">Edit</a>
+                            <a href="/delete/<%= task._id %>" class="delete-btn">Delete</a>
+                        </div>
+                    </li>
+                <% }) %>
+            </ul>
+        <% } %>
+    </div>
+</body>
+</html>
